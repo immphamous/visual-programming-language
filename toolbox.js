@@ -1,342 +1,789 @@
-const catagories = {
-    'output': {
-        name: 'Output',
-        toolbox_color: '#e6b815',
-    },
-    'jump': {
-        name: 'Jump',
-        toolbox_color: '#69d1a4',
-    },
-    'transform': {
-        name: 'Transform',
-        toolbox_color: '#07aced',
-    },
-    'math': {
-        name: 'Math',
-        toolbox_color: '#30db52',
-    },
-    'slot': {
-        name: 'Slot',
-        toolbox_color: '#645de8',
-    },
-}
-
-const toolboxBlocks = {
-    "print": {
-        catagory: 'output',
-        sectors: [
-            {
-                type: 'text',
-                content: 'print'
-            },
-            {
-                type: 'input',
-                content: 'Hello, World!'
-            },
-        ]
-    },
-    "jump_if": {
-        catagory: 'jump',
-        sectors: [
-            {
-                type: 'text',
-                content: 'jump to'
-            },
-            {
-                type: 'input',
-                content: 0,
-            },
-            {
-                type: 'text',
-                content: 'if'
-            },
-            {
-                type: 'input',
-                content: ''
-            },
-            {
-                type: 'options',
-                content: ['==', '!=', '<', '>', '<=', '>=']
-            },
-            {
-                type: 'input',
-                content: ''
-            },
-        ]
-    },
-    "jump_to": {
-        catagory: 'jump',
-        sectors: [
-            {
-                type: 'text',
-                content: 'jump to'
-            },
-            {
-                type: 'input',
-                content: 0,
-            },
-        ]
-    },
-    "return": {
-        catagory: 'jump',
-        sectors: [
-            {
-                type: 'text',
-                content: 'return'
-            },
-        ]
-    },
-    "set_slot": {
-        catagory: 'slot',
-        sectors: [
-            {
-                type: 'text',
-                content: 'set'
-            },
-            {
-                type: 'options',
-                content: ['my slot', 'my slot 2']
-            },
-            {
-                type: 'text',
-                content: 'to'
-            },
-            {
-                type: 'input',
-                content: '0'
-            },
-        ]
-    },
-    "change_slot": {
-        catagory: 'slot',
-        sectors: [
-            {
-                type: 'text',
-                content: 'change'
-            },
-            {
-                type: 'options',
-                content: ['my slot', 'my slot 2']
-            },
-            {
-                type: 'text',
-                content: 'by'
-            },
-            {
-                type: 'input',
-                content: '1'
-            },
-        ]
-    },
-    "set_transform": {
-        catagory: 'transform',
-        sectors: [
-            {
-                type: 'text',
-                content: 'set'
-            },
-            {
-                type: 'options',
-                content: ['position', 'rotation', 'size']
-            },
-            {
-                type: 'text',
-                content: 'to'
-            },
-            {
-                type: 'input',
-                content: '0'
-            },
-            {
-                type: 'input',
-                content: '0'
-            },
-            {
-                type: 'input',
-                content: '0'
-            },
-        ]
-    },
-    "change_transform": {
-        catagory: 'transform',
-        sectors: [
-            {
-                type: 'text',
-                content: 'change'
-            },
-            {
-                type: 'options',
-                content: ['position', 'rotation', 'size']
-            },
-            {
-                type: 'text',
-                content: 'by'
-            },
-            {
-                type: 'input',
-                content: '0'
-            },
-            {
-                type: 'input',
-                content: '0'
-            },
-            {
-                type: 'input',
-                content: '0'
-            },
-        ]
-    },
-    "if": {
-        catagory: 'procedure',
-        sectors: [
-            {
-                type: 'text',
-                content: 'if'
-            },
-            {
-                type: 'blocklist'
-            },
-        ]
-    },
-}
-
-const toolboxSlots = {
-    "add": {
-        catagory: 'math',
-        sectors: [
-            {
-                type: 'input',
-                content: '0'
-            },
-            {
-                type: 'text',
-                content: '+'
-            },
-            {
-                type: 'input',
-                content: '0'
-            },
-        ]
-    },
-    "sub": {
-        catagory: 'math',
-        sectors: [
-            {
-                type: 'input',
-                content: '0'
-            },
-            {
-                type: 'text',
-                content: '-'
-            },
-            {
-                type: 'input',
-                content: '0'
-            },
-        ]
-    },
-    "mul": {
-        catagory: 'math',
-        sectors: [
-            {
-                type: 'input',
-                content: '0'
-            },
-            {
-                type: 'text',
-                content: '*'
-            },
-            {
-                type: 'input',
-                content: '0'
-            },
-        ]
-    },
-    "div": {
-        catagory: 'math',
-        sectors: [
-            {
-                type: 'input',
-                content: '0'
-            },
-            {
-                type: 'text',
-                content: '/'
-            },
-            {
-                type: 'input',
-                content: '0'
-            },
-        ]
-    },
-    
-    "sin": {
-        catagory: 'math',
-        sectors: [
-            {
-                type: 'options',
-                content: [
-                    'sin',
-                    'cos',
-                    'tan',
-                    'abs',
-                    
+const TOOLBOX = {
+    Output: {
+        color: '#629aa1',
+        colorBorder: '#3a7278',
+        
+        items: {
+            'say': {
+                sectors: [
+                    [
+                        {
+                            type: 'text',
+                            content: 'say',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'text',
+                            name: 'VALUE',
+                            content: 'Hello, World!'
+                        }
+                    ]
                 ]
             },
-            {
-                type: 'input',
-                content: '0'
+            'play_sound': {
+                sectors: [
+                    [
+                        {
+                            type: 'text',
+                            content: 'play sound'
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'asset',
+                            name: 'ASSET',
+                        }
+                    ]
+                ]
             },
-        ]
+        }
     },
-    
-    "clock": {
-        catagory: 'math',
-        sectors: [
-            {
-                type: 'text',
-                content: 'clock'
+    Tree: {
+        color: '#8fc49c',
+        colorBorder: '#6b9c77',
+        
+        items: {
+            'script': {
+                type: 'slot',
+                sectors: [
+                    [
+                        {
+                            type: 'text',
+                            content: 'script',
+                        }
+                    ]
+                ]
             },
-        ]
+            'services': {
+                type: 'slot',
+                sectors: [
+                    [
+                        {
+                            type: 'options',
+                            content: [
+                                'Game',
+                                'Storage',
+                            ],
+                        },
+                    ]
+                ]
+            },
+            'set_name': {
+                sectors: [
+                    [
+                        {
+                            type: 'text',
+                            content: 'set name of',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'object',
+                            name: 'OBJECT',
+                        },
+                        {
+                            type: 'text',
+                            content: 'to',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'text',
+                            name: 'Name',
+                        },
+                    ]
+                ]
+            },
+            'parent_of': {
+                type: 'slot',
+                sectors: [
+                    [
+                        {
+                            type: 'text',
+                            content: 'parent of',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'object',
+                            name: 'OBJECT',
+                        },
+                    ]
+                ]
+            },
+            'set_parent': {
+                sectors: [
+                    [
+                        {
+                            type: 'text',
+                            content: 'set parent of',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'object',
+                            name: 'OBJECT',
+                        },
+                        {
+                            type: 'text',
+                            content: 'to',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'object',
+                            name: 'OBJECT',
+                        },
+                    ]
+                ]
+            },
+            'spawn': {
+                type: 'slot',
+                sectors: [
+                    [
+                        {
+                            type: 'text',
+                            content: 'spawn',
+                        },
+                        {
+                            type: 'options',
+                            content: [
+                                'Part',
+                                'Folder',
+                            ],
+                        },
+                    ]
+                ]
+            },
+            'clone': {
+                type: 'slot',
+                sectors: [
+                    [
+                        {
+                            type: 'text',
+                            content: 'clone',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'object',
+                            name: 'OBJECT',
+                        },
+                    ]
+                ]
+            },
+            'destroy': {
+                sectors: [
+                    [
+                        {
+                            type: 'text',
+                            content: 'destroy',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'object',
+                            name: 'OBJECT',
+                        },
+                    ]
+                ]
+            },
+            'find_child': {
+                type: 'slot',
+                sectors: [
+                    [
+                        {
+                            type: 'text',
+                            content: 'find child of',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'object',
+                            name: 'OBJECT'
+                        },
+                        {
+                            type: 'text',
+                            content: 'with name',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'text',
+                            name: 'Name',
+                        },
+                    ]
+                ]
+            },
+            'find_descendant': {
+                type: 'slot',
+                sectors: [
+                    [
+                        {
+                            type: 'text',
+                            content: 'find descendant of',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'object',
+                            name: 'OBJECT'
+                        },
+                        {
+                            type: 'text',
+                            content: 'with name',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'text',
+                            name: 'Name',
+                        },
+                    ]
+                ]
+            },
+        }
     },
-    
-    "position": {
-        catagory: 'transform',
-        sectors: [
-            {
-                type: 'text',
-                content: 'position'
+    Part: {
+        color: '#07aced',
+        colorBorder: '#0b85b5',
+        
+        items: {
+            'set_transform': {
+                sectors: [
+                    [
+                        {
+                            type: 'text',
+                            content: 'in',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'object',
+                            name: 'OBJECT',
+                        },
+                        {
+                            type: 'text',
+                            content: 'set',
+                        },
+                        {
+                            type: 'options',
+                            content: [
+                                'position',
+                                'rotation',
+                                'size',
+                            ],
+                        },
+                        {
+                            type: 'text',
+                            content: 'to',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'text',
+                            name: 'X',
+                            content: '0'
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'text',
+                            name: 'Y',
+                            content: '0'
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'text',
+                            name: 'Z',
+                            content: '0'
+                        }
+                    ]
+                ]
             },
-            {
-                type: 'options',
-                content: ['x', 'y', 'z']
+            'change_transform': {
+                sectors: [
+                    [
+                        {
+                            type: 'text',
+                            content: 'in',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'object',
+                            name: 'OBJECT',
+                        },
+                        {
+                            type: 'text',
+                            content: 'change',
+                        },
+                        {
+                            type: 'options',
+                            content: [
+                                'position',
+                                'rotation',
+                                'size',
+                            ],
+                        },
+                        {
+                            type: 'text',
+                            content: 'by',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'text',
+                            name: 'X',
+                            content: '0'
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'text',
+                            name: 'Y',
+                            content: '0'
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'text',
+                            name: 'Z',
+                            content: '0'
+                        }
+                    ]
+                ]
             },
-        ]
+            'position': {
+                type: 'slot',
+                sectors: [
+                    [
+                        {
+                            type: 'text',
+                            content: 'position',
+                        },
+                        {
+                            type: 'options',
+                            content: [
+                                'x',
+                                'y',
+                                'z',
+                            ],
+                        },
+                        {
+                            type: 'text',
+                            content: 'of',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'object',
+                            name: 'OBJECT',
+                        },
+                    ]
+                ]
+            },
+            'rotation': {
+                type: 'slot',
+                sectors: [
+                    [
+                        {
+                            type: 'text',
+                            content: 'rotation',
+                        },
+                        {
+                            type: 'options',
+                            content: [
+                                'x',
+                                'y',
+                                'z',
+                            ],
+                        },
+                        {
+                            type: 'text',
+                            content: 'of',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'object',
+                            name: 'OBJECT',
+                        },
+                    ]
+                ]
+            },
+            'size': {
+                type: 'slot',
+                sectors: [
+                    [
+                        {
+                            type: 'text',
+                            content: 'size',
+                        },
+                        {
+                            type: 'options',
+                            content: [
+                                'x',
+                                'y',
+                                'z',
+                            ],
+                        },
+                        {
+                            type: 'text',
+                            content: 'of',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'object',
+                            name: 'OBJECT',
+                        },
+                    ]
+                ]
+            },
+            'anchor': {
+                sectors: [
+                    [
+                        {
+                            type: 'text',
+                            content: 'set HasPhysics',
+                        },
+                        {
+                            type: 'text',
+                            content: 'of',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'object',
+                            name: 'OBJECT',
+                        },
+                        {
+                            type: 'text',
+                            content: 'to',
+                        },
+                        {
+                            type: 'options',
+                            content: [
+                                'true', 'false'
+                            ],
+                        },
+                    ]
+                ]
+            },
+        }
     },
-    "rotation": {
-        catagory: 'transform',
-        sectors: [
-            {
-                type: 'text',
-                content: 'rotation'
+    Procedural: {
+        color: '#e6b815',
+        colorBorder: '#bd970f',
+        
+        items: {
+            'repeat': {
+                sectors: [
+                    [
+                        {
+                            type: 'text',
+                            content: 'repeat',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'text',
+                            content: '10',
+                        }
+                    ],
+                    [
+                        {
+                            type: 'blocklist'
+                        }
+                    ]
+                ]
             },
-            {
-                type: 'options',
-                content: ['x', 'y', 'z']
+            'for': {
+                sectors: [
+                    [
+                        {
+                            type: 'text',
+                            content: 'for',
+                        },
+                        {
+                            type: 'new_var',
+                            content: 'i',
+                            multiple: false,
+                        },
+                        {
+                            type: 'text',
+                            content: '=',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'text',
+                            content: '1',
+                        },
+                        {
+                            type: 'text',
+                            content: 'to',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'text',
+                            content: '10',
+                        },
+                        {
+                            type: 'text',
+                            content: 'by'
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'text',
+                            content: '1',
+                        }
+                    ],
+                    [
+                        {
+                            type: 'blocklist'
+                        }
+                    ]
+                ]
             },
-        ]
+            'if': {
+                sectors: [
+                    [
+                        {
+                            type: 'text',
+                            content: 'if',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'logic',
+                        }
+                    ],
+                    [
+                        {
+                            type: 'blocklist'
+                        }
+                    ]
+                ]
+            },
+        }
     },
-    "size": {
-        catagory: 'transform',
-        sectors: [
-            {
-                type: 'text',
-                content: 'size'
+    Math: {
+        color: '#28bd45',
+        colorBorder: '#199131',
+        
+        items: {
+            'add': {
+                type: 'slot',
+                sectors: [
+                    [
+                        {
+                            type: 'slot',
+                            slot_type: 'text',
+                            name: 'VALUE',
+                            content: '2'
+                        },
+                        {
+                            type: 'text',
+                            content: '+',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'text',
+                            name: 'VALUE',
+                            content: '2'
+                        },
+                    ]
+                ]
             },
-            {
-                type: 'options',
-                content: ['x', 'y', 'z']
+            'sub': {
+                type: 'slot',
+                sectors: [
+                    [
+                        {
+                            type: 'slot',
+                            slot_type: 'text',
+                            name: 'VALUE',
+                            content: '2'
+                        },
+                        {
+                            type: 'text',
+                            content: '-',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'text',
+                            name: 'VALUE',
+                            content: '2'
+                        },
+                    ]
+                ]
             },
-        ]
+            'mul': {
+                type: 'slot',
+                sectors: [
+                    [
+                        {
+                            type: 'slot',
+                            slot_type: 'text',
+                            name: 'VALUE',
+                            content: '2'
+                        },
+                        {
+                            type: 'text',
+                            content: '*',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'text',
+                            name: 'VALUE',
+                            content: '2'
+                        },
+                    ]
+                ]
+            },
+            'div': {
+                type: 'slot',
+                sectors: [
+                    [
+                        {
+                            type: 'slot',
+                            slot_type: 'text',
+                            name: 'VALUE',
+                            content: '2'
+                        },
+                        {
+                            type: 'text',
+                            content: '/',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'text',
+                            name: 'VALUE',
+                            content: '2'
+                        },
+                    ]
+                ]
+            },
+            'random_number': {
+                type: 'slot',
+                sectors: [
+                    [
+                        {
+                            type: 'text',
+                            content: 'rng between',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'text',
+                            name: 'VALUE',
+                            content: '1'
+                        },
+                        {
+                            type: 'text',
+                            content: 'and',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'text',
+                            name: 'VALUE',
+                            content: '10'
+                        },
+                    ]
+                ]
+            },
+            'equals': {
+                type: 'slot',
+                sectors: [
+                    [
+                        {
+                            type: 'slot',
+                            slot_type: 'text',
+                            name: 'VALUE',
+                            content: ''
+                        },
+                        {
+                            type: 'options',
+                            content: [
+                                '==', '!=', '<', '>', '<=', '>='
+                            ],
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'text',
+                            name: 'VALUE',
+                            content: ''
+                        },
+                    ]
+                ]
+            },
+        }
+    },
+    Variables: {
+        color: '#837bc7',
+        colorBorder: '#5a5394',
+        
+        items: {
+            'initialize_variable': {
+                sectors: [
+                    [
+                        {
+                            type: 'text',
+                            content: 'initialize',
+                        },
+                        {
+                            type: 'new_var',
+                            /*content: 'x',*/
+                            multiple: true,
+                        },
+                    ]
+                ]
+            },
+            'initialize_variable_as': {
+                sectors: [
+                    [
+                        {
+                            type: 'text',
+                            content: 'initialize',
+                        },
+                        {
+                            type: 'new_var',
+                            /*content: 'x',*/
+                            multiple: true,
+                        },
+                        {
+                            type: 'text',
+                            content: 'as',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'text',
+                            content: '',
+                        },
+                    ]
+                ]
+            },
+            'set_var_to': {
+                sectors: [
+                    [
+                        {
+                            type: 'text',
+                            content: 'set',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'var',
+                        },
+                        {
+                            type: 'text',
+                            content: 'to',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'text',
+                            content: '',
+                        },
+                    ]
+                ]
+            },
+            'change_var_by': {
+                sectors: [
+                    [
+                        {
+                            type: 'text',
+                            content: 'change',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'var',
+                        },
+                        {
+                            type: 'text',
+                            content: 'by',
+                        },
+                        {
+                            type: 'slot',
+                            slot_type: 'text',
+                            content: '',
+                        },
+                    ]
+                ]
+            },
+        }
     },
 }
