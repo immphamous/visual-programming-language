@@ -3,174 +3,497 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 </head>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+<script src="lucide.js"></script>
 <script src="jquery.js"></script>
-
-<div id="holder">
-    <div id="toolbox">
-        <div class="catagory-list">
-            
-        </div>
-        <div id="blocks-list">
-            test
-        </div>
-        <button id="toolbox-toggle">
-            <i class="bi bi-grid"></i>
-        </button>
-    </div>
-    <div id="playground">
-        <div id="labels">
-            
-        </div>
-        <div id="newList" class="new-option catagory-label">
-            <i class="bi bi-plus"></i>
-        </div>
-        
-        <div id="item-context-menu">
-            <ul>
-                <li>Duplicate</li>
-                <li>Remove</li>
-            </ul>
-        </div>
-    </div>
-</div>
-
-
-
-<link rel="stylesheet" href="styles.css">
-
+<script src="dragout.js"></script>
 <script src="toolbox.js"></script>
-<script src="script.js"></script>
 
-<!--
-<div id="draggable-slots">
-    <div class="draggable-slot" draggable="true">
-        my slot
+<div class="toolbox">
+    <div class="toolbox-catagory-list">
+        <!--<button class="toolbox-catagory">Output</button>
+        <button class="toolbox-catagory">Tree</button>
+        <button class="toolbox-catagory">Transform</button>
+        <button class="toolbox-catagory">Procedures</button>
+        <button class="toolbox-catagory">Operations</button>
+        <button class="toolbox-catagory">Variables</button>-->
     </div>
-    <div class="draggable-slot" draggable="true">
-        my slot 2
-    </div>
-    <div class="draggable-slot draggable-operator-slot" draggable="true">
-        <span class="slot">
-            <input value="2">
-        </span>
-        +
-        <span class="slot">
-            <input value="2">
-        </span>
-    </div>
-    <div class="draggable-slot draggable-operator-slot" draggable="true">
-        <span class="slot">
-            <input value="2">
-        </span>
-        -
-        <span class="slot">
-            <input value="2">
-        </span>
-    </div>
-    <div class="draggable-slot draggable-operator-slot" draggable="true">
-        <span class="slot">
-            <input value="2">
-        </span>
-        *
-        <span class="slot">
-            <input value="2">
-        </span>
-    </div>
-    <div class="draggable-slot draggable-operator-slot" draggable="true">
-        <span class="slot">
-            <input value="2">
-        </span>
-        /
-        <span class="slot">
-            <input value="2">
-        </span>
-    </div>
-    <div class="draggable-slot catagory-transform" draggable="true">
-        position
-        <select>
-            <option>x</option>
-            <option>y</option>
-            <option>z</option>
-        </select>
-    </div>
-    <div class="draggable-slot catagory-transform" draggable="true">
-        rotation
-        <select>
-            <option>x</option>
-            <option>y</option>
-            <option>z</option>
-        </select>
-    </div>
-    <div class="draggable-slot catagory-transform" draggable="true">
-        size
-        <select>
-            <option>x</option>
-            <option>y</option>
-            <option>z</option>
-        </select>
-    </div>
-    <div class="new-option catagory-slot">
-        <i class="bi bi-plus"></i>
+    <div class="toolbox-item-list">
     </div>
 </div>
--->
 
-<!-- in labels -->
-<!--
-    <div class="label" id="main-block">
-        <p class="header">begin:</p>
-        <ul class="sortable-list">
-            <li class="sortable-item" draggable="true">
-                <div class="visual-item">
-                    <span class="drag-icon"><i class="bi bi-grip-vertical"></i></span>
-                    <span class="item-text">
-                        if
-                    </span>
+<div class="block-list">
+    <!--
+    <div class="block">
+        <div class="visual-block catagory-output">
+            <span class="icon drag-icon">
+                <i data-lucide="grip-vertical"></i>
+            </span>
+            <span class="content">
+                <div class="section">
+                    say
                     <span class="slot">
-                        <input value="What happened?">
+                        <input value="y">
                     </span>
                 </div>
-                <ul class="sortable-list">
-                    <li class="sortable-item" draggable="true">
-                        <div class="visual-item">
-                            <span class="drag-icon"><i class="bi bi-grip-vertical"></i></span>
-                            <span class="item-text">
-                                if
+            </span>
+        </div>
+    </div>
+    <div class="block">
+        <div class="visual-block catagory-output">
+            <span class="icon drag-icon">
+                <i data-lucide="grip-vertical"></i>
+            </span>
+            <span class="content">
+                <div class="section">
+                    if
+                    <span class="slot">
+                        <input value="x">
+                    </span>
+                    ==
+                    <span class="slot">
+                        <input value="y">
+                    </span>
+                </div>
+                <div class="section block-section catagory-output">
+                    <div class="block">
+                        <div class="visual-block catagory-output">
+                            <span class="icon drag-icon">
+                                <i data-lucide="grip-vertical"></i>
                             </span>
-                            <span class="slot">
-                                <input value="What happened?">
+                            <span class="content">
+                                <div class="section">
+                                    hi
+                                </div>
                             </span>
                         </div>
-                        
-                    </li>
-                </ul>
-            </li>
-        </ul>
+                    </div>
+                    <div class="block">
+                        <div class="visual-block catagory-output">
+                            <span class="icon drag-icon">
+                                <i data-lucide="grip-vertical"></i>
+                            </span>
+                            <span class="content">
+                                <div class="section">
+                                    hi 123123123121241242342134
+                                </div>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="block">
+                        <div class="visual-block catagory-output">
+                            <span class="icon drag-icon">
+                                <i data-lucide="grip-vertical"></i>
+                            </span>
+                            <span class="content">
+                                <div class="section">
+                                    while
+                                    <span class="slot">
+                                        <input value="1">
+                                    </span>
+                                </div>
+                                <div class="section block-section catagory-output">
+                                    
+                                </div>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="section">
+                    else
+                </div>
+                <div class="section block-section catagory-output">
+                    
+                </div>
+            </span>
+        </div>
     </div>
-    <div class="label">
-        <p class="header">it_was_true:</p>
-        <ul class="sortable-list">
-            <li class="sortable-item" draggable="true">
-                <ul class="visual-item">
-                    <span class="drag-icon"><i class="bi bi-grip-vertical"></i></span>
-                    <span class="item-text">
-                        print
-                    </span>
+    <div class="block">
+        <div class="visual-block catagory-output">
+            <span class="icon drag-icon">
+                <i data-lucide="grip-vertical"></i>
+            </span>
+            <span class="content">
+                <div class="section">
+                    repeat
                     <span class="slot">
-                        <input value="I shall return!">
-                    </span>
-                </ul>
-            </li>
-            <li class="sortable-item" draggable="true">
-                <div class="visual-item catagory-move">
-                    <span class="drag-icon"><i class="bi bi-grip-vertical"></i></span>
-                    <span class="item-text">
-                        return
+                        <input value="10">
                     </span>
                 </div>
-            </li>
-        </ul>
+                <div class="section block-section catagory-output">
+                    
+                </div>
+            </span>
+        </div>
     </div>
     -->
+</div>
+
+<script>
+    // const TRANSPARENT_IMAGE = new Image();
+    // TRANSPARENT_IMAGE.src = "https://img.spacergif.org/spacer.gif";
+    
+    var draggingBlock = null;
+    var draggingSlot = null;
+    
+    initList($('.block-list'));
+    
+    function initList(list) {
+        list = $(list);
+        list.on('dragover', (e) => {
+            if(!draggingBlock) return;
+            // var target = $(e.currentTarget).closest('.block').get(0);
+            
+            e.preventDefault();
+            e.stopPropagation();
+            
+            if(draggingBlock.get(0).contains(list.get(0))) {
+                $('.block-hover-below, .block-hover-above').removeClass('block-hover-below block-hover-above');
+                return false;
+            }
+            
+            if(list.children().length == 0)
+                list.addClass('list-hover');
+        });
+        list.on('drop', (e) => {
+            if(!draggingBlock) return;
+            
+            e.preventDefault();
+            e.stopPropagation();
+            
+            if(draggingBlock.get(0).contains(list.get(0))) {
+                $('.block-hover-below, .block-hover-above').removeClass('block-hover-below block-hover-above');
+                return false;
+            }
+            
+            if(list.children().length == 0) {
+                list.removeClass('list-hover');
+                list.append(draggingBlock);
+            }
+        });
+        list.on('dragleave', (e) => {
+            if(list.children().length == 0)
+                list.removeClass('list-hover');
+            e.stopPropagation();
+            e.preventDefault();
+        });
+    }
+    
+    function initBlock(block) {
+        block = $(block);
+        block.attr('draggable', true);
+        
+        var target = null;
+        
+        block.on('mousedown', (e) => {
+            target = e.target;
+        })
+        block.on('dragstart', (e) => {
+            if(!$(target).hasClass('block-section') && !$(target).parent().hasClass('slot')) {
+                draggingBlock = block;
+                draggingBlock.addClass('dragging');
+                e.stopPropagation();
+            } else {
+                e.preventDefault();
+                return false;
+            }
+        });
+        block.on('dragend', (e) => {
+            $('.block-hover-below, .block-hover-above').removeClass('block-hover-below block-hover-above');
+            if(draggingBlock)
+                draggingBlock.removeClass('dragging');
+            draggingBlock = null;
+        });
+        block.on('dragover', (e) => {
+            if(!draggingBlock) return;
+            e.preventDefault();
+            e.stopPropagation();
+            if(draggingBlock.get(0).contains(block.get(0)) && draggingBlock != block) {
+                $('.block-hover-below, .block-hover-above').removeClass('block-hover-below block-hover-above');
+                
+                
+                return false;
+            }
+            
+            var domRect = block.get(0).getBoundingClientRect();
+            
+            if(e.offsetY > domRect.height / 2) {
+               block.removeClass('block-hover-above');
+               
+               block.addClass('block-hover-below');
+            } else {
+               block.removeClass('block-hover-below');
+               block.addClass('block-hover-above');
+            }
+        });
+        block.on('drop', (e) => {
+            if(!draggingBlock) return;
+            
+            e.preventDefault();
+            e.stopPropagation();
+            
+            if(draggingBlock.get(0).contains(block.get(0)) && draggingBlock != block) {
+                $('.block-hover-below, .block-hover-above').removeClass('block-hover-below block-hover-above');
+                return false;
+            }
+            
+            var domRect = block.get(0).getBoundingClientRect();
+            
+            if(e.offsetY > domRect.height / 2) {
+               block.after(draggingBlock);
+            } else {
+               block.before(draggingBlock);
+            }
+            $('.block-hover-below, .block-hover-above').removeClass('block-hover-below block-hover-above');
+            if(draggingBlock)
+                draggingBlock.removeClass('dragging');
+        });
+        block.on('dragleave', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            $('.block-hover-below, .block-hover-above').removeClass('block-hover-below block-hover-above');
+        });
+    }
+    function initSlot(slot) {
+        slot = $(slot);
+        
+        slot.on('dragover', (e) => {
+            if(!draggingSlot) return;
+            
+            if(draggingSlot.has(slot).length) return false;
+            
+            e.preventDefault();
+            
+            e.stopPropagation();
+            
+            slot.addClass('dragging-over-slot');
+        })
+        slot.on('drop', (e) => {
+            if(draggingSlot.has(slot).length) return false;
+            
+            if(!draggingSlot) return;
+            e.preventDefault();
+            e.stopPropagation();
+            
+            slot.removeClass('dragging-over-slot');
+            
+            draggingSlot.appendTo(slot);
+        })
+        slot.on('dragleave', (e) => {
+            if(!draggingSlot) return;
+            e.preventDefault();
+            e.stopPropagation();
+            
+            slot.removeClass('dragging-over-slot');
+        })
+    }
+    function initDraggableSlot(draggableSlot) {
+        draggableSlot = $(draggableSlot);
+        draggableSlot.attr('draggable', true);
+        
+        var target = null;
+        
+        draggableSlot.on('mousedown', (e) => {
+            target = e.target;
+        })
+        draggableSlot.on('dragstart', (e) => {
+            draggingSlot = draggableSlot;
+            draggingSlot.addClass('dragging');
+            e.stopPropagation();
+        })
+        draggableSlot.on('dragend', (e) => {
+            if(draggingSlot)
+                draggingSlot.removeClass('dragging');
+            draggingSlot = null;
+        })
+        draggableSlot.on('drop', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+        })
+        draggableSlot.on('dragover', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            
+        })
+        draggableSlot.on('dragleave', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            
+        })
+    }
+</script>
+
+<script>
+    function createSectorsFromList(sectors, content, catagory, block) {
+        sectors.forEach(sector => {
+            var section = $('<div>').addClass('section').appendTo(content);
+            
+            sector.forEach(part => {
+                if(part.type == 'text') {
+                    $('<span>').addClass('text').text(part.content).appendTo(section);
+                } else if(part.type == 'slot') {
+                    var slot = $('<span>').addClass('slot').appendTo(section);
+                    
+                    initSlot(slot);
+                    
+                    if(part.slot_type == 'text') {
+                        var input = $('<input>').val(part.content).appendTo(slot);
+                    } else if (part.slot_type == 'object') {
+                        var object = $('<span>').addClass('icon-slot').append($('<i>').attr('data-lucide', 'file-box')).appendTo(slot);
+                    } else if (part.slot_type == 'var') {
+                        var object = $('<span>').addClass('icon-slot').append($('<i>').attr('data-lucide', 'variable')).appendTo(slot);
+                    } else if (part.slot_type == 'logic') {
+                        var object = $('<span>').addClass('icon-slot').append($('<i>').attr('data-lucide', 'signpost')).appendTo(slot);
+                    }
+                } else if(part.type == 'blocklist') {
+                    section.addClass('block-section catagory-output')
+                } else if(part.type == 'options') {
+                    var slot = $('<span>').addClass('slot').appendTo(section);
+                    initSlot(slot);
+                    
+                    var select = $('<select>').appendTo(slot);
+                    part.content.forEach(text => {
+                        $('<option>').text(text).appendTo(select)
+                    })
+                } else if(part.type == 'new_var') {
+                    var newVarHolder = $('<span>').addClass('new-var-holder').appendTo(section);
+                    var varSlots = $('<span>').addClass('var-slots').appendTo(newVarHolder);
+                    
+                    presetVarNames = "abcdefghijklmnopqrstuvwxyz"
+                    
+                    var slots = [];
+                    
+                    function createSlot() {
+                        var varName = presetVarNames.charAt(slots.length);
+                        if(part.content) varName = part.content;
+                        var newVar = $('<span>').addClass('draggable-slot catagory-output variable-slot').css('background-color', catagory.color).css('border-color', catagory.colorBorder).text(varName);
+                    
+                        newVar.attr('draggable', true);
+                        
+                        newVar.on('dragstart', (e) => {
+                            draggingSlot = $('<span>').addClass('draggable-slot catagory-output variable-slot').css('background-color', catagory.color).css('border-color', catagory.colorBorder).text(varName);
+                            draggingSlot.addClass('dragging');
+                            e.stopPropagation();
+                        })
+                        newVar.on('dragend', (e) => {
+                            if(draggingSlot) {
+                                draggingSlot.removeClass('dragging');
+                                initDraggableSlot(draggingSlot)
+                            }
+                            draggingSlot = null;
+                        })
+                        
+                        var slot = $('<span>').addClass('new-var').append(newVar).appendTo(varSlots);
+                        var editButton = $('<button>').addClass('edit-var').append($('<i>').attr('data-lucide', 'square-pen')).appendTo(slot);
+                        editButton.click(() => {
+                            var newName = prompt("enter new name");
+                            var nope = false
+                            if(!newName) nope = true;
+                            slot.siblings().each((index, sibling) => {
+                                if(newName == $(sibling).text()) {
+                                    alert("Can't name a variable as another variable in the same block!")
+                                    nope = true;
+                                }
+                            });
+                            if(nope) return;
+                            
+                            var updateBlock = (index, sibling) => {
+                                // console.log(index);
+                                sibling = $(sibling);
+                                // console.log(siblingBlock);
+                                if(sibling.text() == varName && sibling.css('background-color') == newVar.css('background-color') && !sibling.parent().hasClass('new-var')) {
+                                    sibling.text(newName);
+                                }
+                            }
+                            block.find('.variable-slot').each(updateBlock);
+                            block.nextAll().find('.variable-slot').each(updateBlock);
+                            newVar.text(newName);
+                            varName = newName;
+                            
+                        });
+                        slots.push(newVar);
+                        lucide.createIcons();
+                    }
+                    createSlot();
+                    if(part.multiple) {
+                        var remVariableButton = $('<button>').appendTo(newVarHolder).append($('<i>').attr('data-lucide', 'chevron-left'));
+                        var addVariableButton = $('<button>').appendTo(newVarHolder).append($('<i>').attr('data-lucide', 'chevron-right'));
+                        remVariableButton.css('display', 'none');
+                        
+                        addVariableButton.click(() => {
+                            createSlot();
+                            remVariableButton.css('display', 'block');
+                        });
+                        remVariableButton.click(() => {
+                            $(slots[slots.length - 1]).parent().remove();
+                            
+                            slots.length -= 1;
+                            if(slots.length == 1) {
+                                remVariableButton.css('display', 'none');
+                            }
+                        });
+                    }
+                }
+            })
+        });
+        lucide.createIcons();
+    }
+
+    var toolboxCatagoryList = $('.toolbox-catagory-list');
+    var toolboxItemList = $('.toolbox-item-list');
+    
+    function openCatagory(catagoryName) {
+        toolboxItemList.empty();
+        
+        $('.toolbox-catagory-selected').removeClass('toolbox-catagory-selected');
+        
+        $(`[data-catagory="${catagoryName}"]`).addClass('toolbox-catagory-selected');
+        
+        var catagory = TOOLBOX[catagoryName];
+        
+        if(!catagory.items) return;
+        
+        for(let [itemName, item] of Object.entries(catagory.items)) {
+            if(item.type == 'slot') {
+                var slot = $('<div>').addClass('draggable-slot catagory-output').css('background-color', catagory.color).css('border-color', catagory.colorBorder).appendTo(toolboxItemList);
+                var content = $('<span>').addClass('content').appendTo(slot);
+                createSectorsFromList(item.sectors, content, catagory, slot);
+                
+                initList(slot.find('.block-section'));
+                initDraggableSlot(slot);
+                
+                $('<br>').appendTo(toolboxItemList);
+                
+                continue;
+            }
+            var block = $('<div>').addClass('block').appendTo(toolboxItemList);
+            var visualBlock = $('<div>').addClass('visual-block catagory-output').css('background-color', catagory.color).css('border-color', catagory.colorBorder).appendTo(block);
+            $('<span>').addClass('icon drag-icon').append($('<i>').attr('data-lucide', 'grip-vertical')).appendTo(visualBlock);
+            var content = $('<span>').addClass('content').appendTo(visualBlock);
+            createSectorsFromList(item.sectors, content, catagory, block);
+            
+            lucide.createIcons();
+            
+            
+            initList(block.find('.block-section'));
+            initBlock(block);
+        }
+    }
+
+
+    var openedInitialCatagory = false;
+    for(let [catagoryName, catagory] of Object.entries(TOOLBOX)) {
+        $('<button>').addClass('toolbox-catagory').attr('data-catagory', catagoryName).appendTo(toolboxCatagoryList).append($('<span>').addClass('toolbox-catagory-color').css('background-color', catagory.color)).append($('<span>').addClass('toolbox-catagory-name').text(catagoryName)).click(() => {
+            openCatagory(catagoryName);
+        });
+        if(!openedInitialCatagory) {
+            openCatagory(catagoryName);
+            openedInitialCatagory = true;
+        }
+    }
+</script>
+
+<link rel="stylesheet" href="styles.css">
+<script>
+    lucide.createIcons();
+</script>
