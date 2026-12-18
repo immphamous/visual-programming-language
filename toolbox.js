@@ -81,7 +81,19 @@ const TOOLBOX = {
                     [
                         {
                             type: 'text',
-                            content: 'set name of',
+                            content: 'set',
+                        },
+                        {
+                            type: 'options',
+                            content: [
+                                'Parent',
+                                'Name',
+                                'Children',
+                            ],
+                        },
+                        {
+                            type: 'text',
+                            content: 'of',
                         },
                         {
                             type: 'slot',
@@ -100,37 +112,21 @@ const TOOLBOX = {
                     ]
                 ]
             },
-            'parent_of': {
+            'attribute_of': {
                 type: 'slot',
                 sectors: [
                     [
                         {
-                            type: 'text',
-                            content: 'parent of',
-                        },
-                        {
-                            type: 'slot',
-                            slot_type: 'object',
-                            name: 'OBJECT',
-                        },
-                    ]
-                ]
-            },
-            'set_parent': {
-                sectors: [
-                    [
-                        {
-                            type: 'text',
-                            content: 'set parent of',
-                        },
-                        {
-                            type: 'slot',
-                            slot_type: 'object',
-                            name: 'OBJECT',
+                            type: 'options',
+                            content: [
+                                'Parent',
+                                'Name',
+                                'Children',
+                            ],
                         },
                         {
                             type: 'text',
-                            content: 'to',
+                            content: 'of',
                         },
                         {
                             type: 'slot',
