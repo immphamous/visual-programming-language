@@ -25,13 +25,22 @@ const TOOLBOX = {
                     [
                         {
                             type: 'text',
-                            content: 'play sound'
+                            content: 'have sound'
                         },
                         {
                             type: 'slot',
-                            slot_type: 'asset',
-                            name: 'ASSET',
-                        }
+                            slot_type: 'object',
+                            name: 'OBJECT',
+                        },
+                        
+                        {
+                            type: 'options',
+                            content: [
+                                'play',
+                                'pause',
+                                'stop',
+                            ],
+                        },
                     ]
                 ]
             },
@@ -144,6 +153,7 @@ const TOOLBOX = {
                             content: [
                                 'Part',
                                 'Folder',
+                                'Sound',
                             ],
                         },
                     ]
