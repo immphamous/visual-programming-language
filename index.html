@@ -148,9 +148,11 @@
         
         if(draggingBlock) {
             draggingBlock.remove();
+            draggingBlock = null;
         }
         else if(draggingSlot) {
             draggingSlot.remove();
+            draggingSlot = null;
         }
     });
     
