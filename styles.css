@@ -153,6 +153,9 @@ body {
 .visual-block > .content > .block-section:last-child {
     margin-bottom: 8px;
 }
+.toolbox .visual-block > .content > .block-section {
+    background-color:#f5f5f5 !important;
+}
 
 /*
 
