@@ -88,7 +88,6 @@ const TOOLBOX = {
                             content: [
                                 'Parent',
                                 'Name',
-                                'Children',
                             ],
                         },
                         {
